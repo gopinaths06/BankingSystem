@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-brand h1 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+            background: #f0f0f0;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #username {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #5568d3;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .page-header h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .support-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .support-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .support-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .support-info {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .contact-form-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form-section h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .faq-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-section h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 1.5rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .faq-question:hover {
+            color: #667eea;
+        }
+
+        .faq-answer {
+            display: none;
+            color: #666;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #667eea;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(45deg);
+        }
+
+        .emergency-contact {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+        }
+
+        .emergency-contact h4 {
+            color: #856404;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .emergency-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .emergency-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .emergency-item span {
+            color: #856404;
+            font-weight: 600;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🏦 SecureBank</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="accounts.html">Accounts</a></li>
+                <li><a href="transfer.html">Transfer</a></li>
+                <li><a href="cards.html">Cards</a></li>
+                <li><a href="support.html" class="active">Support</a></li>
+            </ul>
+            <div class="nav-user">
+                <span id="username">Welcome, John</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h2>How Can We Help You?</h2>
+            <p>We're here 24/7 to assist you with any questions or concerns</p>
+        </section>
+
+        <!-- Emergency Contact -->
+        <div class="emergency-contact">
+            <h4>🚨 Emergency Contact</h4>
+            <div class="emergency-info">
+                <div class="emergency-item">
+                    📞 <span>Lost/Stolen Card: 1-800-CARD-HELP</span>
+                </div>
+                <div class="emergency-item">
+                    🔒 <span>Fraud Report: 1-800-FRAUD-ALERT</span>
+                </div>
+                <div class="emergency-item">
+                    ⚠️ <span>Block Account: 1-800-SECURE-NOW</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Options -->
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-icon">📞</div>
+                <h3>Phone Support</h3>
+                <p>Speak with our customer service team</p>
+                <div class="support-info">1-800-SECURE-BANK</div>
+                <p style="font-size: 0.85rem; color: #999;">Available 24/7</p>
+                <button class="btn" onclick="callSupport()">Call Now</button>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">💬</div>
+                <h3>Live Chat</h3>
+                <p>Chat with our support agents in real-time</p>
+                <div class="support-info">Avg. wait: 2 minutes</div>
+                <p style="font-size: 0.85rem; color: #999;">Available 24/7</p>
+                <button class="btn" onclick="startChat()">Start Chat</button>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">✉️</div>
+                <h3>Email Support</h3>
+                <p>Send us an email for non-urgent matters</p>
+                <div class="support-info">support@securebank.com</div>
+                <p style="font-size: 0.85rem; color: #999;">Response within 24 hours</p>
+                <button class="btn" onclick="sendEmail()">Send Email</button>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">🏢</div>
+                <h3>Branch Locator</h3>
+                <p>Find the nearest SecureBank branch</p>
+                <div class="support-info">500+ Locations</div>
+                <p style="font-size: 0.85rem; color: #999;">Mon-Fri: 9AM-5PM</p>
+                <button class="btn" onclick="findBranch()">Find Branch</button>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <section class="contact-form-section">
+            <h3>Send Us a Message</h3>
+            <form id="contactForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="account">Account Issues</option>
+                            <option value="card">Credit Card Issues</option>
+                            <option value="transfer">Transfer Problems</option>
+                            <option value="fraud">Report Fraud</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Message *</label>
+                        <textarea id="message" required placeholder="Please describe your issue or question in detail..."></textarea>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Submit Request</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h3>Frequently Asked Questions</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I reset my password?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Click on "Forgot Password" on the login page. Enter your registered email address, and we'll send you a password reset link. Follow the instructions in the email to create a new password. For security reasons, the link expires in 24 hours.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are the transfer limits?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    For same bank transfers, the limit is $10,000 per day with a maximum of $5,000 per transaction. For different bank transfers, the limit is $5,000 per day. You can request higher limits by contacting customer support or visiting your nearest branch.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How long do transfers take?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Same bank transfers are instant and processed immediately. Different bank transfers typically take 24 hours during business days. Transfers initiated on weekends or holidays may take an additional day to process.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What should I do if my card is lost or stolen?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Immediately call our 24/7 emergency hotline at 1-800-CARD-HELP or use the "Block Card" feature in your online banking. This will prevent unauthorized transactions. You can then request a replacement card through the app or by calling customer support.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I dispute a transaction?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Log in to your account, go to the transaction history, select the transaction you want to dispute, and click "Report Issue." Fill out the dispute form with details about why you're disputing the charge. We'll investigate and respond within 10 business days.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I change my account information online?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, you can update most account information through your online banking profile. This includes email address, phone number, and mailing address. For sensitive changes like updating your legal name or SSN, you'll need to visit a branch with proper identification.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are your customer service hours?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Our customer service is available 24/7 by phone and live chat. Branch locations are open Monday-Friday, 9 AM to 5 PM, and Saturday, 9 AM to 1 PM. Some locations may have extended hours. Use our branch locator to find specific hours for your nearest location.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SecureBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        function logout() {
+            const confirmLogout = confirm('Are you sure you want to logout?');
+            if (confirmLogout) {
+                alert('Logging out...\n\nThank you for using SecureBank!');
+                console.log('User logged out');
+            }
+        }
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            document.querySelectorAll('.faq-toggle').forEach(item => {
+                if (item !== toggle) {
+                    item.textContent = '+';
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+            toggle.textContent = toggle.classList.contains('active') ? '−' : '+';
+        }
+
+        function callSupport() {
+            alert('📞 Connecting you to SecureBank Support\n\n' +
+                  'Phone: 1-800-SECURE-BANK\n' +
+                  '(1-800-732-8723)\n\n' +
+                  'Available 24/7\n' +
+                  'Average wait time: 3 minutes\n\n' +
+                  'For faster service, have your account number ready.');
+        }
+
+        function startChat() {
+            alert('💬 Starting Live Chat\n\n' +
+                  'Connecting you to the next available agent...\n' +
+                  'Average wait time: 2 minutes\n\n' +
+                  'Please have your account information ready for verification.');
+            console.log('Starting live chat...');
+        }
+
+        function sendEmail() {
+            alert('✉️ Email Support\n\n' +
+                  'Email: support@securebank.com\n\n' +
+                  'Response time: Within 24 hours\n' +
+                  'For urgent matters, please call or use live chat.\n\n' +
+                  'Opening your default email client...');
+            window.location.href = 'mailto:support@securebank.com';
+        }
+
+        function findBranch() {
+            alert('🏢 Branch Locator\n\n' +
+                  'Finding branches near you...\n\n' +
+                  'Nearest branches:\n' +
+                  '1. Downtown Branch - 0.5 miles\n' +
+                  '   123 Main St, Open Now\n\n' +
+                  '2. Westside Branch - 1.2 miles\n' +
+                  '   456 Oak Ave, Open Now\n\n' +
+                  '3. Eastside Branch - 2.1 miles\n' +
+                  '   789 Pine Rd, Open Now');
+        }
+
+        // Handle contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Show loading
+            const submitBtn = e.target.querySelector('.btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            // Simulate submission
+            setTimeout(() => {
+                const ticketId = 'TKT' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                
+                alert(`✅ Request Submitted Successfully!\n\n` +
+                      `Ticket ID: ${ticketId}\n` +
+                      `Subject: ${subject}\n\n` +
+                      `Thank you, ${name}!\n` +
+                      `We've received your request and will respond to ${email} within 24 hours.\n\n` +
+                      `Please save your ticket ID for reference.`);
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                console.log('Support ticket created:', ticketId);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

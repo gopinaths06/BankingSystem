@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Fund Transfer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-brand h1 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+            background: #f0f0f0;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #username {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #5568d3;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+        }
+
+        .transfer-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .transfer-form-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .transfer-form-section h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .transfer-type {
+            margin-bottom: 2rem;
+        }
+
+        .transfer-type label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            flex: 1;
+            transition: all 0.3s;
+        }
+
+        .radio-label:hover {
+            border-color: #667eea;
+            background: #f9f9f9;
+        }
+
+        .radio-label input[type="radio"]:checked + span {
+            color: #667eea;
+        }
+
+        .radio-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            padding: 0.75rem 2rem;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quick-info {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-info h4 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .beneficiary-list {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .beneficiary-list h4 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .beneficiary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .beneficiary-item:hover {
+            background: #f9f9f9;
+        }
+
+        .beneficiary-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .beneficiary-account {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .security-tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .security-tips h4 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .security-tips ul {
+            margin-left: 1.5rem;
+        }
+
+        .security-tips li {
+            color: #856404;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1024px) {
+            .transfer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🏦 SecureBank</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="accounts.html">Accounts</a></li>
+                <li><a href="transfer.html" class="active">Transfer</a></li>
+                <li><a href="cards.html">Cards</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+            <div class="nav-user">
+                <span id="username">Welcome, John</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h2>Fund Transfer</h2>
+            <p>Send money securely to any account</p>
+        </section>
+
+        <div class="transfer-container">
+            <!-- Transfer Form -->
+            <div class="transfer-form-section">
+                <h3>Transfer Details</h3>
+                
+                <form id="transferForm">
+                    <div class="transfer-type">
+                        <label>Transfer Type:</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="transferType" value="same" checked onchange="toggleTransferType()">
+                                <span>Same Bank Transfer</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="transferType" value="different" onchange="toggleTransferType()">
+                                <span>Different Bank Transfer</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fromAccount">From Account *</label>
+                        <select id="fromAccount" required>
+                            <option value="">Select Account</option>
+                            <option value="savings">Savings Account - ****1234 ($15,420.50)</option>
+                            <option value="checking">Checking Account - ****5678 ($3,280.75)</option>
+                        </select>
+                    </div>
+
+                    <!-- Same Bank Fields -->
+                    <div id="sameBankFields">
+                        <div class="form-group">
+                            <label for="toAccount">To Account Number *</label>
+                            <input type="text" id="toAccount" placeholder="Enter recipient account number" maxlength="16">
+                        </div>
+                    </div>
+
+                    <!-- Different Bank Fields -->
+                    <div id="differentBankFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="beneficiaryName">Beneficiary Name *</label>
+                            <input type="text" id="beneficiaryName" placeholder="Enter beneficiary full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="bankName">Bank Name *</label>
+                            <input type="text" id="bankName" placeholder="Enter bank name">
+                        </div>
+                        <div class="form-group">
+                            <label for="ifscCode">IFSC/Routing Number *</label>
+                            <input type="text" id="ifscCode" placeholder="Enter IFSC or routing number">
+                        </div>
+                        <div class="form-group">
+                            <label for="accountNumber">Account Number *</label>
+                            <input type="text" id="accountNumber" placeholder="Enter beneficiary account number">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount *</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (Optional)</label>
+                        <input type="text" id="description" placeholder="Purpose of transfer">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Transfer Funds</button>
+                        <button type="reset" class="btn-secondary" onclick="resetForm()">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Quick Info -->
+                <div class="quick-info">
+                    <h4>Transfer Limits</h4>
+                    <div class="info-item">
+                        <span class="info-label">Daily Limit</span>
+                        <span class="info-value">$10,000</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Per Transaction</span>
+                        <span class="info-value">$5,000</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Same Bank</span>
+                        <span class="info-value">Instant</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Different Bank</span>
+                        <span class="info-value">24 hours</span>
+                    </div>
+                </div>
+
+                <!-- Saved Beneficiaries -->
+                <div class="beneficiary-list">
+                    <h4>Saved Beneficiaries</h4>
+                    <div class="beneficiary-item" onclick="selectBeneficiary('Sarah Johnson', '9876543210')">
+                        <div>
+                            <div class="beneficiary-name">Sarah Johnson</div>
+                            <div class="beneficiary-account">****3210</div>
+                        </div>
+                        <span>→</span>
+                    </div>
+                    <div class="beneficiary-item" onclick="selectBeneficiary('Michael Chen', '1234567890')">
+                        <div>
+                            <div class="beneficiary-name">Michael Chen</div>
+                            <div class="beneficiary-account">****7890</div>
+                        </div>
+                        <span>→</span>
+                    </div>
+                    <div class="beneficiary-item" onclick="selectBeneficiary('Emily Davis', '5555123456')">
+                        <div>
+                            <div class="beneficiary-name">Emily Davis</div>
+                            <div class="beneficiary-account">****3456</div>
+                        </div>
+                        <span>→</span>
+                    </div>
+                </div>
+
+                <!-- Security Tips -->
+                <div class="security-tips">
+                    <h4>🔒 Security Tips</h4>
+                    <ul>
+                        <li>Verify recipient details carefully</li>
+                        <li>Never share OTP with anyone</li>
+                        <li>Use secure network for transfers</li>
+                        <li>Keep transaction receipts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SecureBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        function logout() {
+            const confirmLogout = confirm('Are you sure you want to logout?');
+            if (confirmLogout) {
+                alert('Logging out...\n\nThank you for using SecureBank!');
+                console.log('User logged out');
+            }
+        }
+
+        function toggleTransferType() {
+            const transferType = document.querySelector('input[name="transferType"]:checked').value;
+            const sameBankFields = document.getElementById('sameBankFields');
+            const differentBankFields = document.getElementById('differentBankFields');
+            
+            if (transferType === 'same') {
+                sameBankFields.style.display = 'block';
+                differentBankFields.style.display = 'none';
+                
+                // Clear different bank fields
+                document.getElementById('beneficiaryName').value = '';
+                document.getElementById('bankName').value = '';
+                document.getElementById('ifscCode').value = '';
+                document.getElementById('accountNumber').value = '';
+            } else {
+                sameBankFields.style.display = 'none';
+                differentBankFields.style.display = 'block';
+                
+                // Clear same bank field
+                document.getElementById('toAccount').value = '';
+            }
+        }
+
+        function selectBeneficiary(name, account) {
+            alert(`Loading details for ${name}\nAccount: ****${account.slice(-4)}`);
+            
+            // Check current transfer type
+            const transferType = document.querySelector('input[name="transferType"]:checked').value;
+            
+            if (transferType === 'same') {
+                document.getElementById('toAccount').value = account;
+            } else {
+                document.getElementById('beneficiaryName').value = name;
+                document.getElementById('accountNumber').value = account;
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('sameBankFields').style.display = 'block';
+            document.getElementById('differentBankFields').style.display = 'none';
+            document.querySelector('input[value="same"]').checked = true;
+        }
+
+        // Handle form submission
+        document.getElementById('transferForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const transferType = document.querySelector('input[name="transferType"]:checked').value;
+            const fromAccount = document.getElementById('fromAccount').value;
+            const amount = document.getElementById('amount').value;
+            const description = document.getElementById('description').value;
+            
+            if (!fromAccount) {
+                alert('Please select an account to transfer from');
+                return;
+            }
+            
+            if (!amount || parseFloat(amount) <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            let transferData = {
+                transferType: transferType,
+                fromAccount: fromAccount,
+                amount: amount,
+                description: description
+            };
+            
+            if (transferType === 'same') {
+                const toAccount = document.getElementById('toAccount').value;
+                if (!toAccount) {
+                    alert('Please enter the recipient account number');
+                    return;
+                }
+                transferData.toAccount = toAccount;
+            } else {
+                const beneficiaryName = document.getElementById('beneficiaryName').value;
+                const bankName = document.getElementById('bankName').value;
+                const ifscCode = document.getElementById('ifscCode').value;
+                const accountNumber = document.getElementById('accountNumber').value;
+                
+                if (!beneficiaryName || !bankName || !ifscCode || !accountNumber) {
+                    alert('Please fill all required fields');
+                    return;
+                }
+                
+                transferData.beneficiaryName = beneficiaryName;
+                transferData.bankName = bankName;
+                transferData.ifscCode = ifscCode;
+                transferData.accountNumber = accountNumber;
+            }
+            
+            processTransfer(transferData);
+        });
+
+        function processTransfer(data) {
+            const submitBtn = document.querySelector('.btn-primary');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const transactionId = 'TXN' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                
+                alert(`✅ Transfer Successful!\n\nTransaction ID: ${transactionId}\nAmount: $${data.amount}\nType: ${data.transferType === 'same' ? 'Same Bank' : 'Different Bank'}\n\nYou will receive a confirmation email shortly.`);
+                
+                document.getElementById('transferForm').reset();
+                resetForm();
+                
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                console.log('Transaction:', data);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - My Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-brand h1 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+            background: #f0f0f0;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #username {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #5568d3;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .credit-card {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .credit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-type {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-status {
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .card-status.active {
+            background: #4caf50;
+        }
+
+        .card-status.blocked {
+            background: #f44336;
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-number {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-value {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card-limits {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-card {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-card:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-card.danger {
+            background: rgba(244, 67, 54, 0.8);
+            border-color: rgba(244, 67, 54, 0.8);
+        }
+
+        .btn-card.danger:hover {
+            background: rgba(244, 67, 54, 1);
+        }
+
+        .apply-card-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .apply-card-section h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .apply-card-section p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-type-option {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .card-type-option:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-type-option h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .card-type-option p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: white;
+        }
+
+        .btn-apply {
+            padding: 1rem 3rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-apply:hover {
+            background: #5568d3;
+        }
+
+        .card-benefits {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-benefits h3 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+        }
+
+        .benefit-content h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .card-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🏦 SecureBank</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="accounts.html">Accounts</a></li>
+                <li><a href="transfer.html">Transfer</a></li>
+                <li><a href="cards.html" class="active">Cards</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+            <div class="nav-user">
+                <span id="username">Welcome, John</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h2>My Credit Cards</h2>
+            <p>Manage your credit cards and view benefits</p>
+        </section>
+
+        <!-- Active Cards -->
+        <div class="cards-grid">
+            <!-- Platinum Card -->
+            <div class="credit-card">
+                <div class="card-header">
+                    <div class="card-type">Platinum Card</div>
+                    <span class="card-status active">Active</span>
+                </div>
+                <div class="card-chip"></div>
+                <div class="card-number">**** **** **** 9876</div>
+                <div class="card-details">
+                    <div class="card-detail">
+                        <span class="card-label">VALID THRU</span>
+                        <span class="card-value">12/28</span>
+                    </div>
+                    <div class="card-detail">
+                        <span class="card-label">CARDHOLDER</span>
+                        <span class="card-value">JOHN DOE</span>
+                    </div>
+                </div>
+                <div class="card-limits">
+                    <span>Credit Limit: $25,000</span>
+                    <span>Available: $18,500</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn-card" onclick="viewCardDetails('9876')">Details</button>
+                    <button class="btn-card" onclick="viewStatements('9876')">Statements</button>
+                    <button class="btn-card danger" onclick="blockCard('9876')">Block</button>
+                </div>
+            </div>
+
+            <!-- Gold Card -->
+            <div class="credit-card" style="background: linear-gradient(135deg, #b8860b 0%, #daa520 100%);">
+                <div class="card-header">
+                    <div class="card-type">Gold Card</div>
+                    <span class="card-status active">Active</span>
+                </div>
+                <div class="card-chip"></div>
+                <div class="card-number">**** **** **** 5432</div>
+                <div class="card-details">
+                    <div class="card-detail">
+                        <span class="card-label">VALID THRU</span>
+                        <span class="card-value">09/27</span>
+                    </div>
+                    <div class="card-detail">
+                        <span class="card-label">CARDHOLDER</span>
+                        <span class="card-value">JOHN DOE</span>
+                    </div>
+                </div>
+                <div class="card-limits">
+                    <span>Credit Limit: $10,000</span>
+                    <span>Available: $9,200</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn-card" onclick="viewCardDetails('5432')">Details</button>
+                    <button class="btn-card" onclick="viewStatements('5432')">Statements</button>
+                    <button class="btn-card danger" onclick="blockCard('5432')">Block</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Benefits -->
+        <section class="card-benefits">
+            <h3>Card Benefits & Features</h3>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎁</div>
+                    <div class="benefit-content">
+                        <h4>Rewards Program</h4>
+                        <p>Earn 2% cashback on all purchases and 5% on dining</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✈️</div>
+                    <div class="benefit-content">
+                        <h4>Travel Insurance</h4>
+                        <p>Complimentary travel insurance up to $500,000</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🛡️</div>
+                    <div class="benefit-content">
+                        <h4>Purchase Protection</h4>
+                        <p>90-day purchase protection on all items</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🏨</div>
+                    <div class="benefit-content">
+                        <h4>Lounge Access</h4>
+                        <p>Free access to airport lounges worldwide</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <div class="benefit-content">
+                        <h4>Zero Annual Fee</h4>
+                        <p>First year free, waived with minimum spend</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📱</div>
+                    <div class="benefit-content">
+                        <h4>Digital Wallet</h4>
+                        <p>Compatible with Apple Pay, Google Pay</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply for New Card -->
+        <section class="apply-card-section">
+            <h3>Apply for a New Card</h3>
+            <p>Choose the card that best fits your lifestyle and spending habits</p>
+            
+            <div class="card-types">
+                <div class="card-type-option">
+                    <h4>Platinum Card</h4>
+                    <p>Premium benefits and exclusive rewards</p>
+                </div>
+                <div class="card-type-option">
+                    <h4>Gold Card</h4>
+                    <p>Great rewards with no annual fee</p>
+                </div>
+                <div class="card-type-option">
+                    <h4>Silver Card</h4>
+                    <p>Essential features for everyday use</p>
+                </div>
+                <div class="card-type-option">
+                    <h4>Student Card</h4>
+                    <p>Special benefits for students</p>
+                </div>
+            </div>
+            
+            <button class="btn-apply" onclick="applyNewCard()">Start Application</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SecureBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        function logout() {
+            const confirmLogout = confirm('Are you sure you want to logout?');
+            if (confirmLogout) {
+                alert('Logging out...\n\nThank you for using SecureBank!');
+                console.log('User logged out');
+            }
+        }
+
+        function viewCardDetails(cardNumber) {
+            alert(`Card Details - ****${cardNumber}\n\n` +
+                  `Card Type: ${cardNumber === '9876' ? 'Platinum' : 'Gold'}\n` +
+                  `Status: Active\n` +
+                  `Credit Limit: ${cardNumber === '9876' ? '$25,000' : '$10,000'}\n` +
+                  `Available Balance: ${cardNumber === '9876' ? '$18,500' : '$9,200'}\n` +
+                  `Rewards Points: ${cardNumber === '9876' ? '15,420' : '8,350'}\n` +
+                  `Valid Through: ${cardNumber === '9876' ? '12/2028' : '09/2027'}\n\n` +
+                  `For more details, visit your mobile app or contact support.`);
+            console.log('Viewing details for card:', cardNumber);
+        }
+
+        function viewStatements(cardNumber) {
+            alert(`Credit Card Statements - ****${cardNumber}\n\n` +
+                  `Available Statements:\n` +
+                  `• November 2024 - $1,245.80\n` +
+                  `• October 2024 - $2,156.50\n` +
+                  `• September 2024 - $1,890.25\n\n` +
+                  `You can download statements in PDF format.\n` +
+                  `Statements are available for the last 24 months.`);
+            console.log('Viewing statements for card:', cardNumber);
+        }
+
+        function blockCard(cardNumber) {
+            const reason = prompt(`Why are you blocking card ****${cardNumber}?\n\n` +
+                                `1. Lost Card\n` +
+                                `2. Stolen Card\n` +
+                                `3. Suspected Fraud\n` +
+                                `4. Other\n\n` +
+                                `Enter option number (1-4):`);
+            
+            if (reason) {
+                const confirmBlock = confirm(`Are you sure you want to block card ****${cardNumber}?\n\n` +
+                                           `This will:\n` +
+                                           `• Stop all transactions immediately\n` +
+                                           `• Send you confirmation via SMS and email\n` +
+                                           `• Allow you to request a replacement\n\n` +
+                                           `You can unblock it later if needed.`);
+                
+                if (confirmBlock) {
+                    setTimeout(() => {
+                        alert(`✅ Card Blocked Successfully!\n\n` +
+                              `Card Number: ****${cardNumber}\n` +
+                              `Status: BLOCKED\n` +
+                              `Reference ID: BLK${Date.now()}\n\n` +
+                              `A confirmation has been sent to your email and phone.\n` +
+                              `To request a replacement card, visit the Support section.`);
+                        console.log('Card blocked:', cardNumber);
+                    }, 1000);
+                }
+            }
+        }
+
+        function applyNewCard() {
+            const cardType = prompt(`Select Card Type:\n\n` +
+                                   `1. Platinum Card - $0 annual fee (waived with spend)\n` +
+                                   `2. Gold Card - $0 annual fee\n` +
+                                   `3. Silver Card - $0 annual fee\n` +
+                                   `4. Student Card - Special benefits\n\n` +
+                                   `Enter option number (1-4):`);
+            
+            if (cardType >= 1 && cardType <= 4) {
+                const cards = ['Platinum', 'Gold', 'Silver', 'Student'];
+                const selectedCard = cards[cardType - 1];
+                
+                alert(`Application for ${selectedCard} Card\n\n` +
+                      `Required Documents:\n` +
+                      `• Valid Government ID\n` +
+                      `• Proof of Income (last 3 months)\n` +
+                      `• Address Proof\n` +
+                      `• PAN Card / SSN\n\n` +
+                      `Processing Time: 5-7 business days\n\n` +
+                      `You will be redirected to the application form...`);
+                
+                console.log('Applying for:', selectedCard);
+            }
+        }
+    </script>
+</body>
+</html>

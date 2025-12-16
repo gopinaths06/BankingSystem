@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-brand h1 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+            background: #f0f0f0;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #username {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #5568d3;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-banner {
+            background: white;
+            border-radius: 10px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .welcome-banner h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-banner p {
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-card .btn {
+            padding: 0.75rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-card .btn:hover {
+            background: #5568d3;
+        }
+
+        .account-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .account-summary h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .balance-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .balance-card h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .balance {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .account-number {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .security-notice {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+        }
+
+        .notice-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .security-icon {
+            font-size: 2rem;
+        }
+
+        .security-notice h4 {
+            color: #856404;
+            margin-bottom: 0.25rem;
+        }
+
+        .security-notice p {
+            color: #856404;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .welcome-banner h2 {
+                font-size: 1.8rem;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🏦 SecureBank</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="accounts.html">Accounts</a></li>
+                <li><a href="transfer.html">Transfer</a></li>
+                <li><a href="cards.html">Cards</a></li>
+                <li><a href="support.html">Support</a></li>
+            </ul>
+            <div class="nav-user">
+                <span id="username">Welcome, John</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="welcome-banner">
+            <h2>Welcome Back, GOPI! 👋</h2>
+            <p>Manage your finances securely and efficiently</p>
+        </section>
+
+        <section class="quick-actions">
+            <div class="action-card" onclick="window.location.href='accounts.html'">
+                <div class="icon">💼</div>
+                <h3>View Accounts</h3>
+                <p>Check balances and transaction history</p>
+                <a href="accounts.html" class="btn">View Accounts</a>
+            </div>
+
+            <div class="action-card" onclick="window.location.href='transfer.html'">
+                <div class="icon">💸</div>
+                <h3>Transfer Funds</h3>
+                <p>Send money quickly and securely</p>
+                <a href="transfer.html" class="btn">Transfer Now</a>
+            </div>
+
+            <div class="action-card" onclick="window.location.href='cards.html'">
+                <div class="icon">💳</div>
+                <h3>Manage Cards</h3>
+                <p>View and control your credit cards</p>
+                <a href="cards.html" class="btn">Manage Cards</a>
+            </div>
+
+            <div class="action-card" onclick="window.location.href='support.html'">
+                <div class="icon">💬</div>
+                <h3>Get Support</h3>
+                <p>Contact us for help and assistance</p>
+                <a href="support.html" class="btn">Contact Support</a>
+            </div>
+        </section>
+
+        <section class="account-summary">
+            <h2>Account Summary</h2>
+            <div class="balance-cards">
+                <div class="balance-card">
+                    <h3>Savings Account</h3>
+                    <p class="balance">$15,420.50</p>
+                    <p class="account-number">****1234</p>
+                </div>
+                <div class="balance-card">
+                    <h3>Checking Account</h3>
+                    <p class="balance">$3,280.75</p>
+                    <p class="account-number">****5678</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="security-notice">
+            <div class="notice-content">
+                <span class="security-icon">🔒</span>
+                <div>
+                    <h4>Your Security is Our Priority</h4>
+                    <p>All transactions are encrypted with 256-bit SSL. Never share your password or OTP with anyone.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SecureBank. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        function logout() {
+            const confirmLogout = confirm('Are you sure you want to logout?');
+            if (confirmLogout) {
+                alert('Logging out...\n\nThank you for using SecureBank!');
+                console.log('User logged out');
+            }
+        }
+    </script>
+</body>
+</html>
